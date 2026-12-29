@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+asset_employee,Оборудование — сотрудник,model_edu_equipment_asset,group_employee,1,0,0,0
+asset_keeper,Оборудование — кладовщик,model_edu_equipment_asset,group_keeper,1,0,0,0
+asset_manager,Оборудование — руководитель,model_edu_equipment_asset,group_manager,1,1,1,0
+loan_employee,Заявки на выдачу — сотрудник,model_edu_equipment_loan,group_employee,1,0,1,0
+loan_keeper,Заявки на выдачу — кладовщик,model_edu_equipment_loan,group_keeper,1,1,0,0
+loan_manager,Заявки на выдачу — руководитель,model_edu_equipment_loan,group_manager,1,1,1,0

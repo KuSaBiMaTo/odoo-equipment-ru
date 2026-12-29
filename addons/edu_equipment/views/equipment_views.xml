@@ -1,0 +1,56 @@
+<odoo>
+    <record id="asset_list" model="ir.ui.view">
+        <field name="name">edu.equipment.asset.list</field>
+        <field name="model">edu.equipment.asset</field>
+        <field name="arch" type="xml">
+            <list decoration-success="availability == 'available'" decoration-warning="availability == 'issued'">
+                <field name="inventory_number"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="location"/>
+                <field name="availability" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="asset_form" model="ir.ui.view">
+        <field name="name">edu.equipment.asset.form</field>
+        <field name="model">edu.equipment.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="inventory_number"/>
+                        <field name="category"/>
+                        <field name="location"/>
+                        <field name="availability" widget="badge"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook><page string="История выдач" groups="edu_equipment.group_manager">
+                        <field name="loan_ids" readonly="1">
+                            <list><field name="requester_id"/><field name="state"/><field name="issued_at"/><field name="returned_at"/></list>
+                        </field>
+                    </page></notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="asset_search" model="ir.ui.view">
+        <field name="name">edu.equipment.asset.search</field>
+        <field name="model">edu.equipment.asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="inventory_number"/><field name="category"/>
+                <filter name="available" string="Доступно" domain="[('availability', '=', 'available')]"/>
+                <filter name="issued" string="Выдано" domain="[('availability', '=', 'issued')]"/>
+                <group><filter name="category_group" string="Категория" context="{'group_by': 'category'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="asset_action" model="ir.actions.act_window">
+        <field name="name">Реестр оборудования</field>
+        <field name="res_model">edu.equipment.asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="asset_search"/>
+    </record>
+</odoo>

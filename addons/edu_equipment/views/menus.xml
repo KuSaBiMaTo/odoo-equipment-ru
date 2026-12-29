@@ -1,0 +1,5 @@
+<odoo>
+    <menuitem id="root" name="Оборудование" sequence="20" groups="group_employee,group_keeper,group_manager"/>
+    <menuitem id="loans_menu" name="Заявки на выдачу" parent="root" action="loan_action" sequence="10"/>
+    <menuitem id="assets_menu" name="Реестр оборудования" parent="root" action="asset_action" sequence="20"/>
+</odoo>
